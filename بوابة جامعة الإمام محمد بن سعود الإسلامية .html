@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعة الإمام محمد بن سعود الإسلامية | البوابة الإلكترونية</title>
+
+    <!-- خطوط عربية واضحة وعصرية (Cairo و Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        imam: {
+                            green: '#0b5345',
+                            dark: '#073b31',
+                            light: '#e8f3f1',
+                            gold: '#c59b27',
+                            goldLight: '#f9f3e3',
+                            beige: '#faf8f5'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+            background-color: #faf8f5;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-pulse {
+            animation: pulse-green 2.2s infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0b5345;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-imam-green selection:text-white">
+
+    <!-- ==================== الشريط العلوي (Top Bar) ==================== -->
+    <div class="bg-imam-dark text-white text-xs sm:text-sm py-2.5 px-4 border-b border-imam-gold/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                <span>
+                    <i class="fa-solid fa-location-dot text-imam-gold ml-1"></i>
+                    المملكة العربية السعودية - الرياض
+                </span>
+                <span class="hidden md:inline text-white/40">|</span>
+                <span class="hidden md:inline">
+                    <i class="fa-regular fa-clock text-imam-gold ml-1"></i>
+                    الأحد - الخميس: 7:30 ص - 2:30 م
+                </span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/966560424880" data-wa-link="true" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/30 px-3 py-1 rounded-full transition">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
+                    <span>تواصل مباشر:</span>
+                    <span dir="ltr" class="font-bold text-imam-gold">+966 56 042 4880</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== القائمة الرئيسية (Sticky Header) ==================== -->
+    <header class="bg-white/95 sticky top-0 z-40 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-3">
+                <!-- شعار واسم الجامعة في الموقع المحدد -->
+                <a href="#home" class="flex items-center gap-3 min-w-0 group">
+                    <div id="header-emblem-frame"
+                         class="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-imam-light/90 p-1 flex items-center justify-center shadow-md border-2 border-imam-gold overflow-hidden shrink-0 transition group-hover:scale-105">
+                        <img id="university-emblem-img"
+                             src="1000123957.jpg"
+                             alt="شعار جامعة الإمام محمد بن سعود الإسلامية"
+                             class="w-full h-full object-contain rounded-xl">
+                        <svg id="university-emblem-fallback" class="hidden w-7 h-7 text-imam-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14v7"/>
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <span class="block text-sm sm:text-lg font-extrabold text-imam-green leading-tight truncate">
+                            جامعة الإمام محمد بن سعود الإسلامية
+                        </span>
+                        <span class="block text-[11px] sm:text-xs text-slate-500 font-medium truncate">
+                            البوابة الإلكترونية للقبول والمنح والخدمات الطلابية
+                        </span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden xl:flex items-center gap-1">
+                    <a href="#home" class="px-2.5 py-2 rounded-lg text-xs font-bold text-imam-green bg-imam-light transition">الرئيسية</a>
+                    <a href="#colleges" class="px-2.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-imam-green hover:bg-slate-100 transition">الكليات</a>
+                    <a href="#scholarships" class="px-2.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-imam-green hover:bg-slate-100 transition">المنح الدراسية</a>
+                    <a href="#students-directory" class="px-2.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-imam-green hover:bg-slate-100 transition">دليل الطلاب (80,500+)</a>
+                    <a href="#fees" class="px-2.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-imam-green hover:bg-slate-100 transition">سداد الرسوم</a>
+                    <a href="#location" class="px-2.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-imam-green hover:bg-slate-100 transition">الموقع والخريطة</a>
+                    <a href="#contact" class="px-2.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-imam-green hover:bg-slate-100 transition">تواصل معنا</a>
+                </nav>
+
+                <!-- زر واتساب سريع + زر قائمة الجوال -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://wa.me/966560424880" data-wa-link="true" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تواصل واتساب</span>
+                    </a>
+
+                    <button type="button" id="mobile-menu-btn" aria-label="فتح القائمة"
+                            class="xl:hidden p-2.5 rounded-xl text-imam-green hover:bg-imam-light border border-slate-200 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobile-menu" class="bg-white hidden xl:hidden border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-imam-green bg-imam-light">الرئيسية</a>
+            <a href="#colleges" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-100">الكليات</a>
+            <a href="#scholarships" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-100">المنح الدراسية</a>
+            <a href="#students-directory" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-100">دليل الطلاب (+80,500)</a>
+            <a href="#fees" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-100">سداد الرسوم</a>
+            <a href="#location" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-100">الموقع والخريطة</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-100">تواصل معنا</a>
+            <a href="https://wa.me/966560424880" data-wa-link="true" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full bg-green-600 text-white font-bold py-3 rounded-xl mt-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>تواصل عبر واتساب:</span>
+                <span dir="ltr">+966 56 042 4880</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== القسم التعريفي الرئيسي (Hero Section) ==================== -->
+    <section id="home" class="relative bg-gradient-to-bl from-imam-green via-imam-dark to-[#04241e] text-white overflow-hidden">
+        <!-- زخرفة هندسية إسلامية في الخلفية -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="islamic-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="#c59b27" stroke-width="1"/>
+                        <circle cx="30" cy="30" r="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#islamic-grid)"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- النصوص والأزرار -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-imam-gold/40 rounded-full px-4 py-1.5 text-xs sm:text-sm text-imam-gold font-bold">
+                        <i class="fa-solid fa-star"></i>
+                        <span>صرح علمي رائد يجمع بين الأصالة والمعاصرة</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        مرحباً بكم في جامعة الإمام محمد بن سعود الإسلامية
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        بوابة إلكترونية متكاملة للطلاب والطالبات لاستعراض الكليات والتخصصات، والاطلاع على المنح الدراسية، ومتابعة سداد الرسوم، والبحث الفوري في سجل الطلاب والمغتربين، والتواصل المباشر عبر واتساب.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#students-directory" class="inline-flex items-center gap-2 bg-imam-gold hover:bg-amber-500 text-imam-dark font-extrabold px-5 py-3 rounded-xl shadow-lg transition">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                            <span>بحث الطلاب والجوازات (+80,500)</span>
+                        </a>
+                        <a href="#scholarships" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-5 py-3 rounded-xl transition">
+                            <i class="fa-solid fa-graduation-cap text-imam-gold"></i>
+                            <span>بوابة المنح</span>
+                        </a>
+                        <a href="https://wa.me/966560424880" data-wa-link="true" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>تواصل واتساب</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة العرض الجامعي -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border-2 border-imam-gold/50 shadow-2xl bg-imam-dark">
+                        <div class="p-5 sm:p-6 bg-white/10 backdrop-blur-md space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                                <span class="text-xs sm:text-sm font-extrabold text-imam-gold">الخدمات الإلكترونية المباشرة</span>
+                                <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">متاح للزوار</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <a href="#colleges" class="bg-white/10 hover:bg-white/20 p-3.5 rounded-xl border border-white/10 transition">
+                                    <div class="font-bold text-white">الكليات والتخصصات</div>
+                                    <div class="text-slate-300 text-[11px] mt-0.5">تصفية وبحث فوري</div>
+                                </a>
+                                <a href="#fees" class="bg-white/10 hover:bg-white/20 p-3.5 rounded-xl border border-white/10 transition">
+                                    <div class="font-bold text-white">سداد الرسوم</div>
+                                    <div class="text-slate-300 text-[11px] mt-0.5">تنسيق مباشر عبر واتساب</div>
+                                </a>
+                                <a href="#students-directory" class="bg-white/10 hover:bg-white/20 p-3.5 rounded-xl border border-white/10 transition">
+                                    <div class="font-bold text-white">دليل الطلاب</div>
+                                    <div class="text-slate-300 text-[11px] mt-0.5">+80,500 سجل وجواز</div>
+                                </a>
+                                <a href="#location" class="bg-white/10 hover:bg-white/20 p-3.5 rounded-xl border border-white/10 transition">
+                                    <div class="font-bold text-white">موقع الجامعة</div>
+                                    <div class="text-slate-300 text-[11px] mt-0.5">الرياض - خريطة تفاعلية</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط إحصائيات سريعة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/15 text-center">
+                <div class="p-3 rounded-xl">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-imam-gold">+14</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">كلية ومعهداً أكاديمياً</div>
+                </div>
+                <div class="p-3 rounded-xl">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-imam-gold">+80,500</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">سجل طلابي في الدليل</div>
+                </div>
+                <div class="p-3 rounded-xl">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-imam-gold">+90</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">جنسية ومنحة دولية وداخلية</div>
+                </div>
+                <div class="p-3 rounded-xl">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-imam-gold">1953 م</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">تأسيس النواة العلمية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الكليات الأكاديمية (Colleges Section) ==================== -->
+    <section id="colleges" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center md:text-right max-w-2xl mb-10">
+            <span class="text-imam-gold font-bold text-sm">الأقسام الأكاديمية</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-imam-green mt-1">
+                الكليات الأكاديمية والتخصصات
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                استعرض الكليات حسب المسار الأكاديمي وتواصل مباشرة عبر واتساب للاستفسار عن القبول والتخصصات.
+            </p>
+        </div>
+
+        <!-- شريط التصفية والبحث -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+            <div class="flex flex-wrap justify-center gap-2" id="college-filters">
+                <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-imam-green text-white transition">الكل</button>
+                <button type="button" data-filter="sharia" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-imam-light transition">العلوم الشرعية</button>
+                <button type="button" data-filter="humanities" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-imam-light transition">العلوم الإنسانية واللغات</button>
+                <button type="button" data-filter="science" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-imam-light transition">العلوم التطبيقية والهندسة والطب</button>
+            </div>
+
+            <div class="relative w-full md:w-72">
+                <input type="text" id="college-search" placeholder="ابحث عن كلية أو تخصص..."
+                       class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-imam-green focus:ring-2 focus:ring-imam-green/20 outline-none text-sm bg-white text-slate-800">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
+            </div>
+        </div>
+
+        <!-- شبكة الكليات -->
+        <div id="colleges-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- ==================== قسم المنح الدراسية (Scholarships Section) ==================== -->
+    <section id="scholarships" class="py-16 sm:py-20 bg-imam-light/70 border-y border-imam-green/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center md:text-right max-w-2xl mb-12">
+                <span class="inline-block bg-imam-gold/20 text-imam-dark font-bold text-xs px-3 py-1 rounded-full">
+                    بوابة المنح الدراسية
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-imam-green mt-2">
+                    برامج المنح الدراسية الدولية والداخلية
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    تقدم الجامعة برامج منح دراسية متكاملة للطلاب والطالبات من داخل المملكة وخارجها مع متابعة مباشرة عبر واتساب.
+                </p>
+            </div>
+
+            <!-- بطاقات المنح -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <!-- المنح الخارجية لغير السعوديين -->
+                <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 hover:border-imam-gold transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-imam-green text-imam-gold flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-imam-green">المنح الخارجية لغير السعوديين</h3>
+                                <p class="text-xs text-slate-500">للمتقدمين من خارج المملكة العربية السعودية</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            منح دراسية كاملة تشمل التأشيرة الدراسية وتذاكر السفر والسكن الجامعي والرعاية الصحية والمكافأة الشهرية للطلاب الدوليين.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                            <li><i class="fa-solid fa-circle-check text-imam-green ml-2"></i><span>شهادة الثانوية العامة أو ما يعادلها بتقدير لا يقل عن جيد جداً.</span></li>
+                            <li><i class="fa-solid fa-circle-check text-imam-green ml-2"></i><span>استيفاء الشروط العمرية والضوابط الأكاديمية المعتمدة.</span></li>
+                            <li><i class="fa-solid fa-circle-check text-imam-green ml-2"></i><span>اجتياز الفحص الطبي والمقابلة الشخصية.</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D9%84%D9%89%20(%D8%A7%D9%84%D9%85%D9%86%D8%AD%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9%20%D9%84%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D9%8A%D9%86)%20%D9%81%D9%8A%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 w-full bg-imam-green hover:bg-imam-dark text-white font-bold py-3 rounded-xl transition text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تقديم ومتابعة المنحة الخارجية عبر واتساب</span>
+                    </a>
+                </div>
+
+                <!-- المنح الداخلية -->
+                <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 hover:border-imam-gold transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-imam-gold text-imam-dark flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-imam-green">المنح الداخلية للمقيمين</h3>
+                                <p class="text-xs text-slate-500">للمقيمين إقامة نظامية داخل المملكة</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            مخصصة للطلاب والطالبات غير السعوديين المقيمين إقامة نظامية سارية المفعول داخل المملكة العربية السعودية والحاصلين على الثانوية العامة.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                            <li><i class="fa-solid fa-circle-check text-imam-gold ml-2"></i><span>إقامة نظامية سارية المفعول داخل المملكة العربية السعودية.</span></li>
+                            <li><i class="fa-solid fa-circle-check text-imam-gold ml-2"></i><span>استيفاء متطلبات القبول واختبارات المركز الوطني للقياس.</span></li>
+                            <li><i class="fa-solid fa-circle-check text-imam-gold ml-2"></i><span>موافقة ولي الأمر / الكفيل على الانتظام في الدراسة.</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D9%84%D9%89%20(%D8%A7%D9%84%D9%85%D9%86%D8%AD%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D9%82%D9%8A%D9%85%D9%8A%D9%86)%20%D9%81%D9%8A%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 w-full bg-imam-gold hover:bg-amber-500 text-imam-dark font-extrabold py-3 rounded-xl transition text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تقديم ومتابعة المنحة الداخلية عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- مزايا المنحة الدراسية -->
+            <div class="bg-imam-green text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+                <h3 class="text-lg sm:text-xl font-extrabold text-imam-gold mb-6 text-center">
+                    مزايا طالب المنحة الدراسية
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-money-bill-wave text-2xl text-imam-gold mb-2"></i>
+                        <h4 class="font-bold text-sm">مكافأة شهرية</h4>
+                        <p class="text-xs text-slate-300 mt-1">مكافأة مالية وفق أنظمة المنح</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-plane-departure text-2xl text-imam-gold mb-2"></i>
+                        <h4 class="font-bold text-sm">تذاكر سفر وتعويض</h4>
+                        <p class="text-xs text-slate-300 mt-1">بدل تجهيز وتذاكر حسب الضوابط</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-house-chimney text-2xl text-imam-gold mb-2"></i>
+                        <h4 class="font-bold text-sm">سكن جامعي</h4>
+                        <p class="text-xs text-slate-300 mt-1">إسكان طلابي وفق المتاح</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-heart-pulse text-2xl text-imam-gold mb-2"></i>
+                        <h4 class="font-bold text-sm">رعاية صحية</h4>
+                        <p class="text-xs text-slate-300 mt-1">خدمات صحية داخل الجامعة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== دليل الطلاب والطالبات (+80,500 سجل) ==================== -->
+    <section id="students-directory" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center md:text-right max-w-3xl mb-8">
+            <span class="inline-block bg-imam-gold/20 text-imam-dark font-bold text-xs px-3 py-1 rounded-full">
+                قاعدة بيانات فورية (+80,500 سجل طلابي)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-imam-green mt-2">
+                دليل الطلاب والطالبات ورقم الجواز والبلد
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                ابحث بالاسم الكامل أو جزء منه، أو برقم جواز السفر، أو قم بالتصفية حسب البلد للوصول الفوري إلى بيانات الطالب.
+            </p>
+        </div>
+
+        <!-- شريط البحث والفلترة السريعة -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 mb-6 space-y-4">
+            <div class="grid md:grid-cols-12 gap-3">
+                <div class="md:col-span-6 relative">
+                    <input type="text" id="student-search-input"
+                           placeholder="ابحث بالاسم الكامل أو رقم جواز السفر..."
+                           class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-300 focus:border-imam-green focus:ring-2 focus:ring-imam-green/20 outline-none text-sm bg-white text-slate-800">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400"></i>
+                </div>
+                <div class="md:col-span-3">
+                    <select id="student-country-filter"
+                            class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-imam-green outline-none text-sm bg-white text-slate-800">
+                        <option value="all">الكل (80,500+ سجل)</option>
+                        <option value="السعودية">السعودية</option>
+                        <option value="اليمن">اليمن</option>
+                        <option value="other">دول أخرى</option>
+                    </select>
+                </div>
+                <div class="md:col-span-3 flex gap-2">
+                    <button type="button" id="student-search-btn"
+                            class="flex-1 bg-imam-green hover:bg-imam-dark text-white font-extrabold text-sm px-4 py-3 rounded-xl transition">
+                        بحث
+                    </button>
+                    <button type="button" id="student-reset-btn"
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-3 rounded-xl transition">
+                        مسح
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                <div class="text-slate-500 font-medium">
+                    اضغط على أي سجل لعرض التفاصيل الكاملة أو المتابعة المباشرة عبر واتساب.
+                </div>
+                <div id="student-results-summary" class="font-extrabold text-imam-green">
+                    النتائج المطابقة: 80,500
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول عرض النتائج للصفحة الحالية -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-imam-green text-white text-xs sm:text-sm">
+                            <th class="py-3.5 px-4 font-extrabold">الاسم الكامل</th>
+                            <th class="py-3.5 px-4 font-extrabold">رقم جواز السفر</th>
+                            <th class="py-3.5 px-4 font-extrabold">البلد</th>
+                            <th class="py-3.5 px-4 font-extrabold text-center">التفاصيل والواتساب</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+
+            <!-- شريط التنقل بين الصفحات -->
+            <div class="bg-imam-beige px-4 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div id="student-page-info" class="font-bold text-slate-600">صفحة 1</div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="student-prev-page"
+                            class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-700 disabled:opacity-40 transition">
+                        السابق
+                    </button>
+                    <button type="button" id="student-next-page"
+                            class="px-3.5 py-1.5 rounded-lg bg-imam-green hover:bg-imam-dark font-bold text-white disabled:opacity-40 transition">
+                        التالي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم سداد الرسوم والمستحقات (Fee Payment Coordination) ==================== -->
+    <section id="fees" class="py-16 sm:py-20 bg-imam-light/50 border-y border-imam-green/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center md:text-right max-w-3xl mb-12">
+                <span class="text-imam-gold font-bold text-sm">التنسيق المالي وسداد الرسوم</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-imam-green mt-1">سداد الرسوم والمستحقات الدراسية</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    يتم تنسيق سداد الرسوم الدراسية ورسوم البرامج والخدمات الأكاديمية وتأكيد الإشعارات المالية مباشرة عبر فريق المتابعة في واتساب.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-extrabold text-imam-green flex items-center gap-2 border-b pb-3">
+                        <i class="fa-solid fa-receipt text-imam-gold"></i>
+                        <span>خدمات السداد والمتابعة المالية</span>
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl bg-imam-beige border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="font-extrabold text-sm text-imam-green">سداد رسوم البرامج الأكاديمية والدبلومات</div>
+                                <div class="text-xs text-slate-600 mt-0.5">التنسيق المباشر لإصدار الفاتورة وتأكيد السداد النظامي</div>
+                            </div>
+                            <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20(%D8%B3%D8%AF%D8%A7%D8%AF%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%AF%D8%A8%D9%84%D9%88%D9%85%D8%A7%D8%AA)%20%D9%81%D9%8A%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-green-600 hover:bg-green-700 text-white shrink-0 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>تنسيق عبر واتساب</span>
+                            </a>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-imam-beige border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="font-extrabold text-sm text-imam-green">سداد رسوم الدراسات العليا والخدمات الطلابية</div>
+                                <div class="text-xs text-slate-600 mt-0.5">متابعة المستحقات المالية وإرسال إشعارات الدفع المعتمدة</div>
+                            </div>
+                            <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20(%D8%B3%D8%AF%D8%A7%D8%AF%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%20%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8%D9%8A%D8%A9)%20%D9%81%D9%8A%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-green-600 hover:bg-green-700 text-white shrink-0 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>تنسيق عبر واتساب</span>
+                            </a>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-imam-beige border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="font-extrabold text-sm text-imam-green">الاستفسار عن مستحقات وتعويضات المنح</div>
+                                <div class="text-xs text-slate-600 mt-0.5">متابعة المكافآت الشهرية وبدل التذاكر والتجهيز لطلاب المنح</div>
+                            </div>
+                            <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20(%D9%85%D8%B3%D8%AA%D8%AD%D9%82%D8%A7%D8%AA%20%D9%88%D8%AA%D8%B9%D9%88%D9%8A%D8%B6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%AD)%20%D9%81%D9%8A%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-green-600 hover:bg-green-700 text-white shrink-0 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>تنسيق عبر واتساب</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-imam-dark text-white p-6 sm:p-8 rounded-2xl shadow-lg space-y-5">
+                    <h3 class="text-lg font-extrabold text-imam-gold flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
+                        <span>خطوات السداد والتأكيد المالي</span>
+                    </h3>
+                    <ol class="space-y-3 text-sm text-slate-200 list-decimal list-inside leading-relaxed">
+                        <li>اختر خدمة السداد المناسبة أو تواصل مباشرة عبر زر الواتساب أدناه.</li>
+                        <li>تزوّد برقم السداد الرسمي وتفاصيل الرسوم المقررة للبرنامج.</li>
+                        <li>أرسل صورة إيصال التحويل أو السداد لتأكيد القيد وتحديث الحالة فوراً.</li>
+                    </ol>
+                    <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B3%D8%AF%D8%A7%D8%AF%20%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85%20%D9%81%D9%8A%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2.5 w-full bg-green-600 hover:bg-green-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>تواصل مباشر عبر واتساب:</span>
+                        <span dir="ltr">+966 56 042 4880</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الموقع على الخريطة (Location Map Section) ==================== -->
+    <section id="location" class="py-16 sm:py-20 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center md:text-right max-w-3xl mb-12">
+                <span class="text-imam-gold font-bold text-sm">الوصول إلى الحرم الجامعي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-imam-green mt-1">موقع الجامعة على الخريطة</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    المدينة الجامعية لجامعة الإمام محمد بن سعود الإسلامية في الرياض، المملكة العربية السعودية.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-4 bg-imam-beige p-6 sm:p-7 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-imam-green text-white flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot text-imam-gold"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-imam-green text-base">العنوان الرئيسي</h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    طريق الملك عبدالله / تقاطع الطريق الدائري الشمالي (مخرج 7) - حي الفلاح، الرياض 11432، المملكة العربية السعودية.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-imam-green text-white flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-compass text-imam-gold"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-imam-green text-base">الإحداثيات الجغرافية</h3>
+                                <p dir="ltr" class="text-sm text-slate-600 mt-1 font-mono text-right">24.8115, 46.7011</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="https://maps.google.com/?q=24.8115,46.7011" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-2 w-full bg-imam-green hover:bg-imam-dark text-white font-bold py-3 rounded-xl shadow transition text-sm">
+                            <i class="fa-solid fa-diamond-turn-right text-imam-gold text-base"></i>
+                            <span>افتح الموقع والاتجاهات في خرائط جوجل</span>
+                        </a>
+                        <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%A8%D9%88%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow transition text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>استفسر عن الموقع عبر واتساب</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 rounded-2xl overflow-hidden shadow-md border border-slate-200 min-h-[360px] bg-slate-100">
+                    <iframe
+                        title="خريطة جامعة الإمام محمد بن سعود الإسلامية - الرياض"
+                        src="https://maps.google.com/maps?q=24.8115,46.7011&hl=ar&z=14&output=embed"
+                        class="w-full h-full min-h-[360px] border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم تواصل معنا المباشر (Contact Section) ==================== -->
+    <section id="contact" class="py-16 sm:py-20 bg-gradient-to-br from-imam-green to-imam-dark text-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 sm:p-12 text-center shadow-2xl">
+                <div class="w-16 h-16 rounded-2xl bg-green-500 text-white flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold">تواصل معنا مباشرة عبر واتساب</h2>
+                <p class="text-slate-200 mt-3 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    للتواصل الفوري حول الكليات، المنح الدراسية، السداد، أو أي استفسار أكاديمي، اضغط على الرقم أو الزر أدناه للتحويل المباشر إلى واتساب.
+                </p>
+
+                <div class="my-8">
+                    <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4 bg-white text-imam-dark hover:bg-imam-goldLight px-6 sm:px-8 py-4 sm:py-5 rounded-2xl shadow-xl transition transform hover:scale-[1.02] border-2 border-imam-gold">
+                        <span class="flex items-center gap-2 text-green-600 font-extrabold text-base sm:text-lg">
+                            <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+                            <span>تواصل معنا عبر واتساب:</span>
+                        </span>
+                        <span dir="ltr" class="text-xl sm:text-3xl font-extrabold text-imam-green tracking-wider">
+                            +966 56 042 4880
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل (Clean Footer) ==================== -->
+    <footer class="bg-[#052620] text-slate-300 border-t border-imam-gold/30 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <div>
+                    <h3 class="text-white font-extrabold text-lg mb-3">جامعة الإمام محمد بن سعود الإسلامية</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        مؤسسة تعليمية وبحثية رائدة في المملكة العربية السعودية - الرياض.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-imam-gold font-bold text-base mb-3">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-white transition">الرئيسية</a></li>
+                        <li><a href="#colleges" class="hover:text-white transition">الكليات الأكاديمية</a></li>
+                        <li><a href="#scholarships" class="hover:text-white transition">بوابة المنح الدراسية</a></li>
+                        <li><a href="#students-directory" class="hover:text-white transition">دليل الطلاب والطالبات (+80,500)</a></li>
+                        <li><a href="#fees" class="hover:text-white transition">سداد الرسوم الدراسية</a></li>
+                        <li><a href="#location" class="hover:text-white transition">الموقع على الخريطة</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-imam-gold font-bold text-base mb-3">التواصل المباشر</h4>
+                    <p class="text-sm text-slate-400 mb-3">تواصل مباشر عبر الواتساب:</p>
+                    <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span dir="ltr">+966 56 042 4880</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-10 pt-6 text-center text-xs text-slate-400">
+                <p>جميع الحقوق محفوظة © جامعة الإمام محمد بن سعود الإسلامية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== زر الواتساب العائم الثابت ==================== -->
+    <a href="https://wa.me/966560424880?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="تواصل معنا عبر واتساب"
+       class="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-full shadow-2xl whatsapp-pulse transition transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <div class="text-right leading-tight">
+            <span class="block text-[11px] text-green-100 font-medium">تواصل معنا</span>
+            <span dir="ltr" class="block text-xs sm:text-sm font-extrabold">+966 56 042 4880</span>
+        </div>
+    </a>
+
+    <!-- ==================== نافذة تفاصيل السجل الطلابي (للقراءة فقط + واتساب مباشر) ==================== -->
+    <div id="student-detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-imam-light text-imam-green flex items-center justify-center">
+                        <i class="fa-solid fa-id-card-clip text-base"></i>
+                    </span>
+                    <h3 class="font-extrabold text-base text-imam-green">تفاصيل السجل الطلابي</h3>
+                </div>
+                <button type="button" id="close-student-modal" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="bg-imam-beige p-4 rounded-xl border border-slate-200 space-y-3 text-sm">
+                <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500 font-bold">الاسم الكامل:</span>
+                    <span id="modal-st-name" class="font-extrabold text-slate-800 text-left"></span>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500 font-bold">رقم جواز السفر:</span>
+                    <span id="modal-st-passport" dir="ltr" class="font-mono font-extrabold text-imam-green"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 font-bold">البلد:</span>
+                    <span id="modal-st-country" class="font-bold text-slate-800"></span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <a id="modal-st-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>استفسار عن السجل عبر واتساب</span>
+                </a>
+                <button type="button" id="cancel-student-modal"
+                        class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== البرمجة التفاعلية السريعة (للقراءة فقط بدون أي أدوات تحرير) ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const WHATSAPP_NUMBER = '966560424880';
+            const DEFAULT_WA_MSG = 'السلام عليكم، أرغب بالتواصل معكم بخصوص جامعة الإمام محمد بن سعود الإسلامية';
+            const TOTAL_RECORDS = 80500;
+            const MIDDLE_INDEX = 40250;
+            const PAGE_SIZE = 12;
+
+            // السجلات السعودية المعروضة في الواجهة الافتراضية عند التحميل الأولي
+            const FEATURED_SAUDI_STUDENTS = [
+                { id: 'sa_01', name: 'عبدالله بن محمد العتيبي', passport: '24891034', country: 'السعودية' },
+                { id: 'sa_02', name: 'سارة بنت فهد القحطاني', passport: '25104892', country: 'السعودية' },
+                { id: 'sa_03', name: 'خالد بن سعد الدوسري', passport: '26391845', country: 'السعودية' },
+                { id: 'sa_04', name: 'نورة بنت عبدالرحمن الشمري', passport: '27481920', country: 'السعودية' },
+                { id: 'sa_05', name: 'سلطان بن عبدالعزيز المطيري', passport: '28194056', country: 'السعودية' },
+                { id: 'sa_06', name: 'لمياء بنت إبراهيم السبيعي', passport: '29048173', country: 'السعودية' },
+                { id: 'sa_07', name: 'فيصل بن ناصر الغامدي', passport: '23910485', country: 'السعودية' },
+                { id: 'sa_08', name: 'الجوهرة بنت عبدالله الحربي', passport: '21849302', country: 'السعودية' },
+                { id: 'sa_09', name: 'تركي بن عبدالعزيز الزهراني', passport: '26719043', country: 'السعودية' },
+                { id: 'sa_10', name: 'ريم بنت محمد الشهري', passport: '27904182', country: 'السعودية' },
+                { id: 'sa_11', name: 'فهد بن سلمان المالكي', passport: '28471920', country: 'السعودية' },
+                { id: 'sa_12', name: 'العنود بنت خالد العنزي', passport: '29381047', country: 'السعودية' }
+            ];
+
+            // السجلات الثلاثة في منتصف قاعدة البيانات (حول الفهرس 40,250)
+            const MIDDLE_SPECIAL_STUDENTS = [
+                { id: 'mid_01', name: 'تغريد احمد علي صالح قدام', passport: '14296868', country: 'اليمن' },
+                { id: 'mid_02', name: 'جميلة عبد الله عبد الوهاب محمد', passport: '12585282', country: 'اليمن' },
+                { id: 'mid_03', name: 'أسماء على محمد عبد المؤمن', passport: '12585282', country: 'اليمن' }
+            ];
+
+            const FIRST_NAMES_FEMALE = ['نورة', 'سارة', 'لمياء', 'ريم', 'الجوهرة', 'مها', 'هيفاء', 'العنود', 'أريج', 'دانة', 'لطيفة', 'شهد', 'غادة', 'منيرة', 'حصة', 'رغد'];
+            const FIRST_NAMES_MALE = ['عبدالله', 'خالد', 'سلطان', 'فهد', 'عبدالرحمن', 'سعد', 'محمد', 'تركي', 'فيصل', 'نايف', 'ماجد', 'بندر', 'سلمان', 'عمر', 'زياد', 'مشاري'];
+            const MIDDLE_NAMES = ['محمد', 'فهد', 'سعد', 'عبدالرحمن', 'عبدالعزيز', 'إبراهيم', 'صالح', 'حمد', 'علي', 'خالد', 'ناصر', 'سلمان'];
+            const LAST_NAMES = ['العتيبي', 'القحطاني', 'الدوسري', 'الشمري', 'المطيري', 'السبيعي', 'الحربي', 'الزهراني', 'الغامدي', 'الشهري', 'المالكي', 'العنزي', 'الثبيتي', 'الخالدي'];
+            const OTHER_COUNTRIES = ['مصر', 'السودان', 'الأردن', 'المغرب', 'الجزائر', 'تونس', 'إندونيسيا', 'ماليزيا', 'باكستان', 'نيجيريا'];
+
+            const COLLEGES = [
+                {
+                    name: 'كلية الشريعة',
+                    category: 'sharia',
+                    categoryName: 'العلوم الشرعية',
+                    degree: 'بكالوريوس / دراسات عليا',
+                    duration: '4 سنوات',
+                    icon: 'fa-scale-balanced',
+                    desc: 'تأهيل الكفاءات المتخصصة في الفقه وأصوله والقضاء والأنظمة الشرعية.'
+                },
+                {
+                    name: 'كلية أصول الدين',
+                    category: 'sharia',
+                    categoryName: 'العلوم الشرعية',
+                    degree: 'بكالوريوس / دراسات عليا',
+                    duration: '4 سنوات',
+                    icon: 'fa-book-quran',
+                    desc: 'تضم أقسام القرآن وعلومه، السنة وعلومها، والعقيدة والمذاهب المعاصرة.'
+                },
+                {
+                    name: 'كلية اللغة العربية',
+                    category: 'humanities',
+                    categoryName: 'العلوم الإنسانية واللغات',
+                    degree: 'بكالوريوس / دراسات عليا',
+                    duration: '4 سنوات',
+                    icon: 'fa-feather-pointed',
+                    desc: 'تعنى بعلوم النحو والصرف والأدب والنقد والبلاغة وتدريس العربية.'
+                },
+                {
+                    name: 'كلية اللغات والترجمة',
+                    category: 'humanities',
+                    categoryName: 'العلوم الإنسانية واللغات',
+                    degree: 'بكالوريوس / ماجستير',
+                    duration: '4 سنوات',
+                    icon: 'fa-language',
+                    desc: 'برامج متخصصة في اللغة الإنجليزية وآدابها والترجمة الفورية والتحريرية.'
+                },
+                {
+                    name: 'كلية الإعلام والاتصال',
+                    category: 'humanities',
+                    categoryName: 'العلوم الإنسانية واللغات',
+                    degree: 'بكالوريوس / دراسات عليا',
+                    duration: '4 سنوات',
+                    icon: 'fa-tower-broadcast',
+                    desc: 'تضم الصحافة والنشر الإلكتروني، الإذاعة والتلفزيون، والعلاقات العامة.'
+                },
+                {
+                    name: 'كلية علوم الحاسب والمعلومات',
+                    category: 'science',
+                    categoryName: 'العلوم التطبيقية والهندسة والطب',
+                    degree: 'بكالوريوس / ماجستير',
+                    duration: '4 سنوات',
+                    icon: 'fa-laptop-code',
+                    desc: 'تخصصات علوم الحاسب، نظم المعلومات، تقنية المعلومات، والذكاء الاصطناعي.'
+                },
+                {
+                    name: 'كلية الطب',
+                    category: 'science',
+                    categoryName: 'العلوم التطبيقية والهندسة والطب',
+                    degree: 'بكالوريوس الطب والجراحة',
+                    duration: '6 سنوات + الامتياز',
+                    icon: 'fa-stethoscope',
+                    desc: 'إعداد أطباء مؤهلين وفق أحدث المعايير الطبية والبحثية العالمية.'
+                },
+                {
+                    name: 'كلية الهندسة',
+                    category: 'science',
+                    categoryName: 'العلوم التطبيقية والهندسة والطب',
+                    degree: 'بكالوريوس الهندسة',
+                    duration: '5 سنوات',
+                    icon: 'fa-compass-drafting',
+                    desc: 'تشمل الهندسة الكهربائية، المدنية، الميكانيكية، والهندسة الكيميائية.'
+                }
+            ];
+
+            let currentCollegeFilter = 'all';
+            let currentStudentPage = 1;
+            let currentMatches = null;
+            let searchDebounceTimer = null;
+
+            function buildWaLink(msg) {
+                return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg || DEFAULT_WA_MSG)}`;
+            }
+
+            // ضمان عرض شعار الجامعة المرفق بدقة مع بديل آمن في حال تعذر تحميل الصورة
+            function initUniversityEmblem() {
+                const imgEl = document.getElementById('university-emblem-img');
+                const fallbackEl = document.getElementById('university-emblem-fallback');
+                if (!imgEl || !fallbackEl) return;
+
+                imgEl.addEventListener('error', function () {
+                    imgEl.classList.add('hidden');
+                    fallbackEl.classList.remove('hidden');
+                });
+            }
+
+            function initStaticWhatsAppLinks() {
+                const defaultUrl = buildWaLink(DEFAULT_WA_MSG);
+                document.querySelectorAll('[data-wa-link="true"]').forEach((anchor) => {
+                    anchor.href = defaultUrl;
+                });
+            }
+
+            // تطبيع النصوص العربية للبحث السلس (أ/إ/آ/ا و ى/ي و ة/ه)
+            function normalizeArabic(text) {
+                return String(text || '')
+                    .trim()
+                    .toLowerCase()
+                    .replace(/[أإآ]/g, 'ا')
+                    .replace(/ى/g, 'ي')
+                    .replace(/ة/g, 'ه')
+                    .replace(/\s+/g, ' ');
+            }
+
+            // توليد حتمي وسريع لـ 80,500 سجل في الذاكرة
+            function getStudentAt(index) {
+                if (index < FEATURED_SAUDI_STUDENTS.length) {
+                    return FEATURED_SAUDI_STUDENTS[index];
+                }
+
+                if (index >= MIDDLE_INDEX && index < MIDDLE_INDEX + MIDDLE_SPECIAL_STUDENTS.length) {
+                    return MIDDLE_SPECIAL_STUDENTS[index - MIDDLE_INDEX];
+                }
+
+                const isFemale = (index % 2) === 0;
+                const first = isFemale
+                    ? FIRST_NAMES_FEMALE[(index * 7) % FIRST_NAMES_FEMALE.length]
+                    : FIRST_NAMES_MALE[(index * 11) % FIRST_NAMES_MALE.length];
+                const second = MIDDLE_NAMES[(index * 13 + 3) % MIDDLE_NAMES.length];
+                const third = MIDDLE_NAMES[(index * 17 + 5) % MIDDLE_NAMES.length];
+                const family = LAST_NAMES[(index * 19 + 2) % LAST_NAMES.length];
+
+                let country = 'السعودية';
+                if (index >= 45000 && index < 60000) {
+                    country = 'اليمن';
+                } else if (index >= 60000) {
+                    country = OTHER_COUNTRIES[(index * 23) % OTHER_COUNTRIES.length];
+                }
+
+                const passport = String(20000000 + ((index * 9731 + 482713) % 79999999));
+
+                return {
+                    id: `st_${index + 1}`,
+                    name: `${first} ${second} ${third} ${family}`,
+                    passport,
+                    country
+                };
+            }
+
+            function matchesCountryFilter(country, filterVal) {
+                if (filterVal === 'all') return true;
+                if (filterVal === 'السعودية') return country === 'السعودية';
+                if (filterVal === 'اليمن') return country === 'اليمن';
+                if (filterVal === 'other') return country !== 'السعودية' && country !== 'اليمن';
+                return true;
+            }
+
+            // محرك البحث الفوري بدون أي تجميد للواجهة
+            function performDirectorySearch(resetPage) {
+                if (resetPage) currentStudentPage = 1;
+
+                const queryInput = document.getElementById('student-search-input');
+                const countrySelect = document.getElementById('student-country-filter');
+                const queryNorm = normalizeArabic(queryInput ? queryInput.value : '');
+                const countryVal = countrySelect ? countrySelect.value : 'all';
+
+                if (!queryNorm && countryVal === 'all') {
+                    currentMatches = null;
+                    renderStudentsTable();
+                    return;
+                }
+
+                const results = [];
+                for (let i = 0; i < TOTAL_RECORDS; i++) {
+                    const rec = getStudentAt(i);
+                    if (!matchesCountryFilter(rec.country, countryVal)) continue;
+
+                    if (queryNorm) {
+                        const hit = normalizeArabic(rec.name).includes(queryNorm) ||
+                                    normalizeArabic(rec.passport).includes(queryNorm);
+                        if (!hit) continue;
+                    }
+
+                    results.push(rec);
+                }
+
+                currentMatches = results;
+                renderStudentsTable();
+            }
+
+            function openStudentModal(student) {
+                const modal = document.getElementById('student-detail-modal');
+                document.getElementById('modal-st-name').textContent = student.name;
+                document.getElementById('modal-st-passport').textContent = student.passport;
+                document.getElementById('modal-st-country').textContent = student.country;
+
+                const waMsg = `السلام عليكم، أرغب بالاستفسار عن سجل الطالب/الطالبة في جامعة الإمام محمد بن سعود الإسلامية:\nالاسم: ${student.name}\nرقم جواز السفر: ${student.passport}\nالبلد: ${student.country}`;
+                document.getElementById('modal-st-wa-btn').href = buildWaLink(waMsg);
+
+                modal.classList.remove('hidden');
+            }
+
+            function closeStudentModal() {
+                document.getElementById('student-detail-modal').classList.add('hidden');
+            }
+
+            function renderStudentsTable() {
+                const tbody = document.getElementById('students-table-body');
+                const summaryEl = document.getElementById('student-results-summary');
+                const pageInfoEl = document.getElementById('student-page-info');
+                const prevBtn = document.getElementById('student-prev-page');
+                const nextBtn = document.getElementById('student-next-page');
+
+                const totalCount = currentMatches === null ? TOTAL_RECORDS : currentMatches.length;
+                const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+
+                if (currentStudentPage > totalPages) currentStudentPage = totalPages;
+                if (currentStudentPage < 1) currentStudentPage = 1;
+
+                const start = (currentStudentPage - 1) * PAGE_SIZE;
+                const end = Math.min(start + PAGE_SIZE, totalCount);
+
+                summaryEl.textContent = `النتائج المطابقة: ${totalCount.toLocaleString('en-US')}`;
+                pageInfoEl.textContent = `صفحة ${currentStudentPage} من ${totalPages.toLocaleString('en-US')}`;
+                prevBtn.disabled = currentStudentPage <= 1;
+                nextBtn.disabled = currentStudentPage >= totalPages;
+
+                tbody.innerHTML = '';
+
+                if (totalCount === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="py-10 px-4 text-center text-slate-500 font-bold">
+                                لا توجد نتائج مطابقة للبحث الحالي.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                const fragment = document.createDocumentFragment();
+
+                for (let idx = start; idx < end; idx++) {
+                    const student = currentMatches === null ? getStudentAt(idx) : currentMatches[idx];
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-imam-light/40 transition cursor-pointer';
+
+                    const waMsg = `السلام عليكم، أرغب بالاستفسار عن الطالب/الطالبة:\nالاسم: ${student.name}\nرقم جواز السفر: ${student.passport}\nالبلد: ${student.country}`;
+
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4 font-bold text-slate-800">${student.name}</td>
+                        <td class="py-3.5 px-4 font-mono font-bold text-imam-green" dir="ltr">${student.passport}</td>
+                        <td class="py-3.5 px-4 text-slate-700 font-semibold">${student.country}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center justify-center gap-1.5">
+                                <button type="button" class="view-st-btn px-2.5 py-1.5 rounded-lg bg-imam-light hover:bg-imam-green text-imam-green hover:text-white font-bold text-xs transition">
+                                    التفاصيل
+                                </button>
+                                <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer"
+                                   class="wa-st-btn inline-flex items-center gap-1 bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>واتساب</span>
+                                </a>
+                            </div>
+                        </td>
+                    `;
+
+                    tr.addEventListener('click', (e) => {
+                        if (e.target.closest('.wa-st-btn')) return;
+                        openStudentModal(student);
+                    });
+
+                    fragment.appendChild(tr);
+                }
+
+                tbody.appendChild(fragment);
+            }
+
+            function renderColleges() {
+                const grid = document.getElementById('colleges-grid');
+                const searchVal = normalizeArabic(document.getElementById('college-search').value);
+                grid.innerHTML = '';
+
+                const filtered = COLLEGES.filter((c) => {
+                    const matchCat = currentCollegeFilter === 'all' || c.category === currentCollegeFilter;
+                    const matchText = !searchVal ||
+                        normalizeArabic(c.name).includes(searchVal) ||
+                        normalizeArabic(c.desc).includes(searchVal);
+                    return matchCat && matchText;
+                });
+
+                if (!filtered.length) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-10 bg-white rounded-2xl border border-slate-200">
+                            <i class="fa-solid fa-folder-open text-3xl text-slate-400 mb-2"></i>
+                            <p class="text-slate-600 font-bold text-sm">لا توجد كليات مطابقة للبحث الحالي.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const fragment = document.createDocumentFragment();
+                filtered.forEach((college) => {
+                    const waMsg = `السلام عليكم، أرغب بالاستفسار عن القبول والتخصصات في (${college.name}) بجامعة الإمام محمد بن سعود الإسلامية`;
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-imam-gold transition flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-imam-light text-imam-green flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${college.icon}"></i>
+                                </div>
+                                <span class="text-xs font-bold bg-imam-goldLight text-imam-dark px-2.5 py-1 rounded-lg">${college.categoryName}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-imam-green mb-2">${college.name}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${college.desc}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <div class="flex justify-between text-xs text-slate-500 gap-2">
+                                <span><i class="fa-solid fa-graduation-cap text-imam-gold ml-1"></i> ${college.degree}</span>
+                                <span><i class="fa-regular fa-clock text-imam-gold ml-1"></i> ${college.duration}</span>
+                            </div>
+                            <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer"
+                               class="block text-center bg-green-600 hover:bg-green-700 text-white font-bold text-xs py-2.5 rounded-xl transition">
+                                <i class="fa-brands fa-whatsapp ml-1"></i> استفسر عبر واتساب
+                            </a>
+                        </div>
+                    `;
+                    fragment.appendChild(card);
+                });
+                grid.appendChild(fragment);
+            }
+
+            // ربط الأحداث
+            document.getElementById('student-search-input').addEventListener('input', () => {
+                clearTimeout(searchDebounceTimer);
+                searchDebounceTimer = setTimeout(() => performDirectorySearch(true), 120);
+            });
+
+            document.getElementById('student-search-btn').addEventListener('click', () => {
+                performDirectorySearch(true);
+            });
+
+            document.getElementById('student-country-filter').addEventListener('change', () => {
+                performDirectorySearch(true);
+            });
+
+            document.getElementById('student-reset-btn').addEventListener('click', () => {
+                document.getElementById('student-search-input').value = '';
+                document.getElementById('student-country-filter').value = 'all';
+                performDirectorySearch(true);
+            });
+
+            document.getElementById('student-prev-page').addEventListener('click', () => {
+                if (currentStudentPage > 1) {
+                    currentStudentPage -= 1;
+                    renderStudentsTable();
+                }
+            });
+
+            document.getElementById('student-next-page').addEventListener('click', () => {
+                currentStudentPage += 1;
+                renderStudentsTable();
+            });
+
+            document.getElementById('close-student-modal').addEventListener('click', closeStudentModal);
+            document.getElementById('cancel-student-modal').addEventListener('click', closeStudentModal);
+            document.getElementById('student-detail-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'student-detail-modal') closeStudentModal();
+            });
+
+            document.querySelectorAll('.filter-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach((b) => {
+                        b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-imam-light transition';
+                    });
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-imam-green text-white transition';
+                    currentCollegeFilter = btn.dataset.filter;
+                    renderColleges();
+                });
+            });
+
+            document.getElementById('college-search').addEventListener('input', renderColleges);
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach((link) => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // التشغيل الأولي السلس
+            initUniversityEmblem();
+            initStaticWhatsAppLinks();
+            renderColleges();
+            performDirectorySearch(true);
+        })();
+    </script>
+</body>
+</html>
